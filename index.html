@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surgical Robotics Society — Imperial College London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design tokens ───────────────────────────────────── */
+    :root {
+      --navy:       #003E74;
+      --navy-dark:  #002050;
+      --navy-mid:   #0a4a82;
+      --gold:       #C89B2E;
+      --gold-light: #e8c86a;
+      --gold-pale:  #F7EED8;
+      --white:      #FFFFFF;
+      --off-white:  #F5F7FA;
+      --grey-100:   #EEF1F6;
+      --grey-300:   #C8D0DC;
+      --grey-600:   #6B7A90;
+      --text:       #0d1b2e;
+      --text-muted: #4a5c72;
+      --radius:     6px;
+      --radius-lg:  12px;
+    }
+
+    /* ── Reset ───────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Utility ─────────────────────────────────────────── */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .divider { width: 48px; height: 3px; background: var(--gold); margin: 1rem 0 1.5rem; }
+    .divider.center { margin-left: auto; margin-right: auto; }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      border-radius: var(--radius);
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--gold); color: var(--navy-dark); }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.6); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-dark); }
+
+    /* ── Top announcement bar ────────────────────────────── */
+    .top-bar {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,0.7);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      padding: 0.4rem 0;
+      text-align: center;
+    }
+    .top-bar span { color: var(--gold); font-weight: 600; }
+
+    /* ── Navigation ──────────────────────────────────────── */
+    .nav-wrapper {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 68px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .nav-logo img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+    }
+    .nav-logo-text { line-height: 1.2; }
+    .nav-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .nav-logo-sub {
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0; right: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-join {
+      background: var(--gold);
+      color: var(--navy-dark) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: var(--radius);
+      font-weight: 700 !important;
+      letter-spacing: 0.06em;
+      transition: background 0.2s !important;
+    }
+    .nav-join:hover { background: var(--gold-light) !important; }
+    .nav-join::after { display: none !important; }
+
+    /* ── Hero ────────────────────────────────────────────── */
+    .hero {
+      background: var(--navy);
+      padding: 7rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200,155,46,0.15);
+      border: 1px solid rgba(200,155,46,0.4);
+      border-radius: 100px;
+      padding: 0.35rem 1rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-rule {
+      width: 56px;
+      height: 3px;
+      background: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-logo-wrap {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .hero-logo-wrap img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 3px solid rgba(200,155,46,0.4);
+      box-shadow: 0 0 60px rgba(200,155,46,0.15);
+    }
+
+    /* ── Stats bar ───────────────────────────────────────── */
+    .stats-bar {
+      background: var(--navy-dark);
+      border-bottom: 1px solid rgba(200,155,46,0.2);
+    }
+    .stats-bar-inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 1.75rem 1.5rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ── About ───────────────────────────────────────────── */
+    .about { padding: 6rem 0; }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .about p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.8;
+    }
+    .about-features { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; }
+    .about-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .about-features li::before {
+      content: '◆';
+      color: var(--gold);
+      font-size: 0.55rem;
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+    .about-card {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+    }
+    .about-card-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+    .about-card-quote em { color: var(--gold); font-style: normal; }
+    .about-card-attrs { font-size: 0.8rem; color: rgba(255,255,255,0.55); }
+    .pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .pillar {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(200,155,46,0.2);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .pillar-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .pillar-name { font-size: 0.82rem; font-weight: 600; color: var(--gold-light); margin-bottom: 0.25rem; }
+    .pillar-desc { font-size: 0.75rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+    /* ── Projects ────────────────────────────────────────── */
+    .projects {
+      background: var(--off-white);
+      padding: 6rem 0;
+    }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .section-header p { color: var(--text-muted); max-width: 520px; margin: 0 auto; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--grey-300);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,62,116,0.1);
+    }
+    .project-thumb {
+      height: 180px;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb svg { opacity: 0.3; }
+    .project-thumb-label {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+    .project-body { padding: 1.5rem; }
+    .project-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .project-body p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: var(--grey-100);
+      color: var(--navy);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Team ────────────────────────────────────────────── */
+    .team { padding: 6rem 0; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    .team-card {
+      text-align: center;
+      border: 1px solid var(--grey-300);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.25rem 1.5rem;
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .team-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 20px rgba(200,155,46,0.12);
+    }
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--navy);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+    .team-role {
+      font-size: 0.75rem;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+    .team-dept {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ── News ────────────────────────────────────────────── */
+    .news { background: var(--off-white); padding: 6rem 0; }
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .news-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--grey-300);
+      transition: transform 0.2s;
+    }
+    .news-card:hover { transform: translateY(-3px); }
+    .news-card-top {
+      background: var(--navy);
+      height: 8px;
+    }
+    .news-body { padding: 1.5rem; }
+    .news-date { font-size: 0.72rem; color: var(--gold); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.6rem; }
+    .news-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 0.6rem;
+    }
+    .news-body p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.7; }
+    .news-link { display: inline-block; margin-top: 1rem; font-size: 0.8rem; font-weight: 600; color: var(--navy); border-bottom: 1.5px solid var(--gold); padding-bottom: 1px; }
+
+    /* ── Sponsors ────────────────────────────────────────── */
+    .sponsors { padding: 6rem 0; }
+    .sponsor-tiers { display: flex; flex-direction: column; gap: 2.5rem; margin-top: 1rem; }
+    .sponsor-tier-label {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .tier-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 100px;
+    }
+    .tier-gold { background: var(--gold-pale); color: #8a6500; border: 1px solid var(--gold); }
+    .tier-silver { background: #f0f2f5; color: #5a6780; border: 1px solid var(--grey-300); }
+    .tier-line { flex: 1; height: 1px; background: var(--grey-300); }
+    .sponsor-slots {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .sponsor-slot {
+      flex: 1;
+      min-width: 160px;
+      height: 80px;
+      border: 1.5px dashed var(--grey-300);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--grey-300);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+    .sponsor-slot.filled {
+      border-style: solid;
+      border-color: var(--grey-300);
+      background: var(--off-white);
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .sponsor-cta {
+      background: var(--navy);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .sponsor-cta h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+    .sponsor-cta p { font-size: 0.88rem; color: rgba(255,255,255,0.6); }
+
+    /* ── Join ────────────────────────────────────────────── */
+    .join {
+      background: var(--navy);
+      padding: 6rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .join::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .join-inner { position: relative; z-index: 1; }
+    .join h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .join h2 em { color: var(--gold); font-style: normal; }
+    .join p { color: rgba(255,255,255,0.65); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.75; }
+    .join-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .contact-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+    .contact-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: left;
+    }
+    .contact-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .contact-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--gold-light); margin-bottom: 0.4rem; letter-spacing: 0.04em; }
+    .contact-card p { font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+    .contact-card a { color: var(--gold-light); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ── Footer ──────────────────────────────────────────── */
+    footer {
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(200,155,46,0.25);
+      padding: 3rem 0 2rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+    }
+    .footer-brand { }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+    .footer-logo img { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--gold); }
+    .footer-logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .footer-brand p { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.7; }
+    .footer-col h5 {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a { font-size: 0.8rem; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom a { color: var(--gold); }
+
+    /* ── Responsive ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-logo-wrap { display: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .news-grid { grid-template-columns: 1fr 1fr; }
+      .contact-cards { grid-template-columns: 1fr; }
+      .stats-bar-inner { grid-template-columns: 1fr 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+    @media (max-width: 600px) {
+      .projects-grid, .team-grid, .news-grid { grid-template-columns: 1fr; }
+      .stats-bar-inner { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: 2rem; }
+      .sponsor-cta { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <span>🏆 UK's First Surgical Robotics Student Society</span> — Established at Imperial College London, 2026
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-wrapper">
+    <nav>
+      <div class="nav-logo">
+        <!-- Replace src below with your actual logo file path -->
+        <img src="logo.png" alt="Imperial College London Surgical Robotics Society logo" onerror="this.style.display='none'" />
+        <div class="nav-logo-text">
+          <div class="nav-logo-name">Surgical Robotics Society</div>
+          <div class="nav-logo-sub">Imperial College London</div>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#sponsors">Sponsors</a></li>
+        <li><a href="#join" class="nav-join">Join Us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">UK's First · Est. 2026</div>
+          <h1>Pioneering the<br>Future of <em>Surgical</em><br>Robotics</h1>
+          <div class="hero-rule"></div>
+          <p class="hero-desc">
+            Imperial College London's Surgical Robotics Society unites engineers, medics, and computer scientists to push the boundaries of minimally invasive surgery. No prior experience required — just ambition.
+          </p>
+          <div class="hero-actions">
+            <a href="#join" class="btn btn-primary">Join the Society</a>
+            <a href="#projects" class="btn btn-outline">See Our Projects</a>
+          </div>
+        </div>
+        <div class="hero-logo-wrap">
+          <!-- Replace src below with your actual logo file path -->
+          <img src="logo.png" alt="Society logo" onerror="this.style.display='none'" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats bar -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-bar-inner">
+        <div class="stat-item">
+          <div class="stat-number">#1</div>
+          <div class="stat-label">In the UK</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Active Projects</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">2026</div>
+          <div class="stat-label">Founded</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div>
+          <span class="section-tag">Our Mission</span>
+          <div class="divider"></div>
+          <h2>Bridging Engineering, Medicine & Innovation</h2>
+          <p>
+            We are a multidisciplinary student society at Imperial College London dedicated to advancing surgical robotics through hands-on research, industry collaboration, and education.
+          </p>
+          <p>
+            Whether you're in Bioengineering, Computing, Medicine, or Mechanical Engineering — there's a place for you here. We believe the next generation of surgical robots will be built by teams exactly like ours.
+          </p>
+          <ul class="about-features">
+            <li>Hands-on workshops with robotic surgical systems</li>
+            <li>Guest lectures from leading surgeons and engineers</li>
+            <li>Research projects with real clinical impact</li>
+            <li>Industry partnerships and career opportunities</li>
+            <li>Annual hackathons and design competitions</li>
+          </ul>
+        </div>
+        <div class="about-card">
+          <div class="about-card-quote">
+            "Surgical robotics is one of the most exciting frontiers in medicine. This society exists to make sure students at Imperial are at the <em>forefront</em> of that frontier."
+          </div>
+          <div class="about-card-attrs">— Society Founders, Imperial College London 2026</div>
+          <div class="pillars">
+            <div class="pillar">
+              <div class="pillar-icon">🔬</div>
+              <div class="pillar-name">Research</div>
+              <div class="pillar-desc">Original student-led surgical robotics projects</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🤝</div>
+              <div class="pillar-name">Industry</div>
+              <div class="pillar-desc">Partnerships with leading medtech companies</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🏥</div>
+              <div class="pillar-name">Clinical</div>
+              <div class="pillar-desc">Collaboration with NHS surgeons and hospitals</div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">📚</div>
+              <div class="pillar-name">Education</div>
+              <div class="pillar-desc">Workshops, seminars and skill-building events</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What We Build</span>
+        <div class="divider center"></div>
+        <h2>Active Projects</h2>
+        <p>Our members work on real engineering challenges at the intersection of robotics, surgery, and artificial intelligence.</p>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <div class="project-thumb">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="30" stroke="white" stroke-width="2"/>
+              <line x1="40" y1="10" x2="40" y2="70" stroke="white" stroke-width="1.5"/>
+              <line x1="10" y1="40" x2="70" y2="40" stroke="white" stroke-width="1.5"/>
+              <circle cx="40" cy="40" r="8" fill="none" stroke="white" stroke-width="2"/>
+            </svg>
+            <span class="project-thumb-label">Active</span>
+          </div>
+          <div class="project-body">
+            <h3>Autonomous Tissue Manipulation</h3>
+            <p>Developing computer vision and force-feedback algorithms for autonomous soft tissue manipulation in laparoscopic surgery.</p>
+            <div class="project-tags">
+              <span class="tag">Computer Vision</span>
+              <span class="tag">ROS2</span>
+              <span class="tag">Python</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="20" width="40" height="40" rx="4" stroke="white" stroke-width="2"/>
+              <path d="M30 40 L35 35 L42 45 L50 30" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="project-thumb-label">Active</span>
+          </div>
+          <div class="project-body">
+            <h3>Haptic Feedback Interface</h3>
+            <p>Designing a low-cost haptic feedback controller to restore tactile sensation to robotic surgery, improving precision and safety.</p>
+            <div class="project-tags">
+              <span class="tag">Hardware</span>
+              <span class="tag">Haptics</span>
+              <span class="tag">C++</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card">
+          <div class="project-thumb">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 60 L40 20 L60 60 Z" stroke="white" stroke-width="2" fill="none"/>
+              <circle cx="40" cy="20" r="5" fill="white" opacity="0.4"/>
+              <circle cx="20" cy="60" r="5" fill="white" opacity="0.4"/>
+              <circle cx="60" cy="60" r="5" fill="white" opacity="0.4"/>
+            </svg>
+            <span class="project-thumb-label">Active</span>
+          </div>
+          <div class="project-body">
+            <h3>da Vinci Simulator</h3>
+            <p>Building an open-source surgical training simulator compatible with the da Vinci robotic system to lower barriers to surgical education.</p>
+            <div class="project-tags">
+              <span class="tag">Unity</span>
+              <span class="tag">Simulation</span>
+              <span class="tag">da Vinci</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="team" id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The People</span>
+        <div class="divider center"></div>
+        <h2>Meet the Committee</h2>
+        <p>A diverse team of students from across Imperial's departments, united by a passion for surgical robotics.</p>
+      </div>
+      <div class="team-grid">
+
+        <div class="team-card">
+          <div class="team-avatar">P</div>
+          <div class="team-name">President</div>
+          <div class="team-role">President</div>
+          <div class="team-dept">Bioengineering, MEng</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">VP</div>
+          <div class="team-name">Vice President</div>
+          <div class="team-role">Vice President</div>
+          <div class="team-dept">Computing, MEng</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">T</div>
+          <div class="team-name">Treasurer</div>
+          <div class="team-role">Treasurer</div>
+          <div class="team-dept">Mechanical Eng, BEng</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">S</div>
+          <div class="team-name">Secretary</div>
+          <div class="team-role">Secretary</div>
+          <div class="team-dept">Medicine, MBBS</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">R</div>
+          <div class="team-name">Research Lead</div>
+          <div class="team-role">Research Lead</div>
+          <div class="team-dept">EEE, MEng</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">E</div>
+          <div class="team-name">Events Lead</div>
+          <div class="team-role">Events Lead</div>
+          <div class="team-dept">Bioengineering, BSc</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">W</div>
+          <div class="team-name">Webmaster</div>
+          <div class="team-role">Webmaster</div>
+          <div class="team-dept">Computing, MEng</div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar">+</div>
+          <div class="team-name">You?</div>
+          <div class="team-role">Open Roles</div>
+          <div class="team-dept"><a href="#join" style="color:var(--gold);font-weight:600;">Join the committee →</a></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section class="news" id="news">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Latest Updates</span>
+        <div class="divider center"></div>
+        <h2>News &amp; Events</h2>
+        <p>Stay up to date with what the society is working on.</p>
+      </div>
+      <div class="news-grid">
+
+        <div class="news-card">
+          <div class="news-card-top"></div>
+          <div class="news-body">
+            <div class="news-date">May 2026</div>
+            <h3>Society Founded — UK's First Surgical Robotics Student Society</h3>
+            <p>We are thrilled to announce the official founding of the Imperial College London Surgical Robotics Society, the first of its kind in the United Kingdom.</p>
+            <a href="#" class="news-link">Read more →</a>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="news-card-top"></div>
+          <div class="news-body">
+            <div class="news-date">Coming Soon</div>
+            <h3>Inaugural Workshop: Introduction to the da Vinci Surgical System</h3>
+            <p>Our first hands-on workshop will give members the opportunity to operate a da Vinci robotic console under expert supervision.</p>
+            <a href="#" class="news-link">Read more →</a>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="news-card-top"></div>
+          <div class="news-body">
+            <div class="news-date">Coming Soon</div>
+            <h3>Sponsorship Prospectus Now Available — Partner With Us</h3>
+            <p>We are actively seeking industry partners to support our research projects, events, and annual hackathon. Get in touch to learn more.</p>
+            <a href="#sponsors" class="news-link">Read more →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors -->
+  <section class="sponsors" id="sponsors">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Partners</span>
+        <div class="divider center"></div>
+        <h2>Sponsors &amp; Partners</h2>
+        <p>We are proud to work alongside leading organisations in medtech, engineering, and healthcare. We are actively seeking founding sponsors.</p>
+      </div>
+
+      <div class="sponsor-tiers">
+        <div>
+          <div class="sponsor-tier-label">
+            <span class="tier-badge tier-gold">Gold Partners</span>
+            <div class="tier-line"></div>
+          </div>
+          <div class="sponsor-slots">
+            <div class="sponsor-slot">Your Logo Here</div>
+            <div class="sponsor-slot">Your Logo Here</div>
+            <div class="sponsor-slot">Your Logo Here</div>
+          </div>
+        </div>
+        <div>
+          <div class="sponsor-tier-label">
+            <span class="tier-badge tier-silver">Silver Partners</span>
+            <div class="tier-line"></div>
+          </div>
+          <div class="sponsor-slots">
+            <div class="sponsor-slot">Your Logo Here</div>
+            <div class="sponsor-slot">Your Logo Here</div>
+            <div class="sponsor-slot">Your Logo Here</div>
+            <div class="sponsor-slot">Your Logo Here</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sponsor-cta">
+        <div>
+          <h3>Become a Founding Sponsor</h3>
+          <p>Support UK's first surgical robotics student society. Access top engineering and medical talent. Shape the future of surgery.</p>
+        </div>
+        <a href="mailto:surgicalrobotics@imperial.ac.uk" class="btn btn-primary" style="white-space:nowrap;">Download Prospectus</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section class="join" id="join">
+    <div class="container">
+      <div class="join-inner">
+        <h2>Ready to Build the<br>Future of <em>Surgery</em>?</h2>
+        <p>Whether you're an engineer, medic, designer, or just curious — there's a role for you in our society. Membership is open to all Imperial students.</p>
+        <div class="join-buttons">
+          <a href="https://www.imperialcollegeunion.org/activities/a-to-z" target="_blank" class="btn btn-primary">Join via Imperial Union</a>
+          <a href="mailto:surgicalrobotics@imperial.ac.uk" class="btn btn-outline">Email Us</a>
+        </div>
+
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-icon">📧</div>
+            <h4>Email</h4>
+            <p><a href="mailto:surgicalrobotics@imperial.ac.uk">surgicalrobotics@imperial.ac.uk</a></p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">🔗</div>
+            <h4>Social Media</h4>
+            <p>Follow us on LinkedIn and Instagram for updates and event announcements.</p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">📍</div>
+            <h4>Location</h4>
+            <p>Imperial College London<br>South Kensington Campus, London SW7 2AZ</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="logo.png" alt="SRS logo" onerror="this.style.display='none'" />
+            <div class="footer-logo-name">Surgical Robotics Society</div>
+          </div>
+          <p>UK's first surgical robotics student society. Founded at Imperial College London in 2026, pushing the frontier of minimally invasive surgery through student innovation.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Society</h5>
+          <ul>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#team">Committee</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#news">News</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Get Involved</h5>
+          <ul>
+            <li><a href="#join">Join the Society</a></li>
+            <li><a href="#sponsors">Sponsorship</a></li>
+            <li><a href="mailto:surgicalrobotics@imperial.ac.uk">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Imperial</h5>
+          <ul>
+            <li><a href="https://www.imperial.ac.uk" target="_blank">Imperial College London</a></li>
+            <li><a href="https://www.imperialcollegeunion.org" target="_blank">Imperial College Union</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Surgical Robotics Society, Imperial College London. All rights reserved.</p>
+        <p>Built with ❤️ by <a href="#team">the committee</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
